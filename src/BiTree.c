@@ -55,6 +55,7 @@ static void goleft(BiTree bt, Stack s) {
 
 void inorder(BiTree bt, void (*visit)(char c)) {
     Stack s = InitStack();
+    if (!s) return ;
     goleft(bt, s);
     while (!empty_s(s)) {
         BTNode *p = NULL;
@@ -67,9 +68,9 @@ void inorder(BiTree bt, void (*visit)(char c)) {
 }
 
 void bfs(BiTree bt, void (*visit)(char c)) {
-    if (bt == NULL)
-        return ;
+    if (!bt) return ;
     Queue q = InitQueue();
+    if (!q) return ;
     EnQueue(q, bt);
     while (!empty_q(q)) {
         BTNode * c = NULL;
