@@ -18,4 +18,6 @@ void bfs(BiTree bt, void(* visit)(char c));
 int Count(BiTree bt);
 int CountLeaf(BiTree bt);
 
+void DestroyBiTree(BiTree bt);
+
 #endif //BITREE_BITREE_H

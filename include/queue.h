@@ -16,10 +16,8 @@ typedef struct {
 Queue InitQueue();
 int EnQueue(Queue q, BTNode *e);
 int DeQueue(Queue q, BTNode **e);
-int Front(Queue q, BTNode *e);
-int Locate_q(Queue q, BTNode *e);
+int Front(Queue q, BTNode **e);
 int empty_q(Queue q);
-void show_q(Queue q);
 void DestroyQueue(Queue q);
 
 #endif //LINK_QUEUE_H

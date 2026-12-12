@@ -46,10 +46,29 @@ void Postorder(BiTree bt, void (*visit)(char c)) {
     }
 }
 
+static void goleft(BiTree bt, Stack s) {
+    while (bt) {
+        Push(s, bt);
+        bt = bt->lchild;
+    }
+}
+
 void inorder(BiTree bt, void (*visit)(char c)) {
+    Stack s = InitStack();
+    goleft(bt, s);
+    while (!empty_s(s)) {
+        BTNode *p = NULL;
+        Pop(s, &p);
+        visit(p->data);
+        if (p->rchild)
+            goleft(p->rchild, s);
+    }
+    DestroyStack(s);
 }
 
 void bfs(BiTree bt, void (*visit)(char c)) {
+    if (bt == NULL)
+        return ;
     Queue q = InitQueue();
     EnQueue(q, bt);
     while (!empty_q(q)) {
@@ -59,6 +78,7 @@ void bfs(BiTree bt, void (*visit)(char c)) {
         if (c->lchild != NULL) EnQueue(q, c->lchild);
         if (c->rchild != NULL) EnQueue(q, c->rchild);
     }
+    DestroyQueue(q);
 }
 
 int Count(BiTree bt) {
@@ -80,4 +100,15 @@ int CountLeaf(BiTree bt) {
         num += CountLeaf(bt->rchild);
     }
     return num;
+}
+
+void DestroyBiTree(BiTree bt) {
+    BiTree l, r;
+    if (bt) {
+        l = bt->lchild;
+        r = bt->rchild;
+        free(bt);
+        DestroyBiTree(l);
+        DestroyBiTree(r);
+    }
 }

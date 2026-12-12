@@ -55,41 +55,20 @@ int DeQueue(Queue q, BTNode **e) {
     }
 }
 
-int Front(Queue q, BTNode *e) {
+int Front(Queue q, BTNode **e) {
     if (q->front == q->rear) {
         printf("¶ÓÁÐÎª¿Õ£¡\n");
         return 0;
     }
     else {
         qnode * p = q->front->next;
-        e = p->c;
+        *e = p->c;
         return 1;
     }
 }
 
 int empty_q(Queue q) {
     return q->front == q->rear;
-}
-
-int Locate_q(Queue q, BTNode *e) {
-    qnode *p = q->front->next;
-    int i = 0;
-    while (p && e != p->c) {
-        p = p->next;
-        i ++;
-    }
-    if (p) return i;
-    else return -1;
-}
-
-void show_q(Queue q) {
-    qnode *p = q->front->next;
-    int i = 1;
-    while (p) {
-        printf("%d:%c\n", i, p->c);
-        p = p->next;
-        i ++;
-    }
 }
 
 void DestroyQueue(Queue q) {

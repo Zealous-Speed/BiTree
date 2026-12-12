@@ -2,7 +2,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 Stack InitStack() {
     Stack s = (Stack)malloc(sizeof(*s));
@@ -44,28 +43,8 @@ int empty_s(Stack s) {
     return s->len == 0;
 }
 
-int Locate_s(Stack s, BTNode *e) {
-    snode *p = s->next;
-    int i = s->len;
-    while (p && e != p->c) {
-        p = p->next;
-        i --;
-    }
-    return i-1;
-}
-
-void show_s(Stack s) {
-    snode *p = s->next;
-    int i = 1;
-    while (p) {
-        printf("%d:%c\n", s->len - i + 1, p->c);
-        p = p->next;
-        i ++;
-    }
-}
-
 void DestroyStack(Stack s) {
-    snode *p = s, *q;
+    snode *p = s->next, *q;
     while (p) {
         q = p;
         p = p->next;

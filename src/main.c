@@ -3,16 +3,6 @@
 
 void print(char c) { printf("%c ", c); }
 
-/*
- * tree:     1
- *          / \
- *         2   3
- *        / \   \
- *       4   5   8
- *          / \
- *         6   7
- */
-
 int main(void) {
     char s[2005] = "124  56  7  3 8  ";
     int i = 0;
@@ -33,7 +23,18 @@ int main(void) {
     printf("\nbfs: ");
     bfs(bt, print);
 
-    printf("\nall:%d, leaves:%d\n", Count(bt), CountLeaf(bt));
+    printf("\n\nCount nodes:\nall:%d, leaves:%d\n", Count(bt), CountLeaf(bt));
+
+    DestroyBiTree(bt);
     return 0;
 }
 
+/*
+ * tree:     1
+ *          / \
+ *         2   3
+ *        / \   \
+ *       4   5   8
+ *          / \
+ *         6   7
+ */
