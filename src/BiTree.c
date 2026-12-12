@@ -1,4 +1,6 @@
 #include "BiTree.h"
+#include "stack.h"
+#include "queue.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -48,10 +50,34 @@ void inorder(BiTree bt, void (*visit)(char c)) {
 }
 
 void bfs(BiTree bt, void (*visit)(char c)) {
+    Queue q = InitQueue();
+    EnQueue(q, bt);
+    while (!empty_q(q)) {
+        BTNode * c = NULL;
+        DeQueue(q, &c);
+        visit(c->data);
+        if (c->lchild != NULL) EnQueue(q, c->lchild);
+        if (c->rchild != NULL) EnQueue(q, c->rchild);
+    }
 }
 
 int Count(BiTree bt) {
+    int num = 0;
+    if (bt) {
+        num ++;
+        num += Count(bt->lchild);
+        num += Count(bt->rchild);
+    }
+    return num;
 }
 
 int CountLeaf(BiTree bt) {
+    int num = 0;
+    if (bt) {
+        if (bt->lchild == NULL && bt->rchild == NULL)
+            num ++;
+        num += CountLeaf(bt->lchild);
+        num += CountLeaf(bt->rchild);
+    }
+    return num;
 }

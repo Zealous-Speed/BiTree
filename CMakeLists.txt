@@ -4,6 +4,8 @@ project("BiTree" LANGUAGES C)
 # Add each new implementation file here.
 add_executable(app
         src/main.c
+        src/stack.c
+        src/queue.c
         src/BiTree.c
 )
 target_include_directories(app PRIVATE include)
